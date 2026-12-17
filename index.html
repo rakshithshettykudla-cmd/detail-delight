@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Delight Car Wash | Foam Wash, Detailing &amp; Coating</title>
+<meta name="description" content="Detail Delight Car Wash: snow foam hand wash, interior detailing, polishing and ceramic coating.">
+<link rel="icon" href="assets/logo-badge.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#05080d; --night-2:#0b121c; --ice:#eef7fc;
+  --yellow:#ffc21a; --sky:#29a8e0; --sky-2:#7fd6ff;
+  --text:#d6e2ee; --muted:#8193a6; --line:rgba(255,255,255,.09);
+  --display:"Anton",Impact,"Arial Narrow",sans-serif;
+  --body:"Outfit",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--body);background:var(--night);color:var(--text);line-height:1.6;overflow-x:hidden}
+body.loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95;color:#fff}
+h2{font-size:clamp(2.6rem,6vw,4.8rem)}
+.kicker{font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:700;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:background .3s,color .3s,transform .3s var(--ease);will-change:transform}
+.btn-y{background:var(--yellow);color:#111}
+.btn-y:hover{background:#fff}
+.btn-o{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-o:hover{border-color:var(--yellow);color:var(--yellow)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* ---------- 1. PRELOADER: badge spins in, then foam curtain lifts ---------- */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--night);transition:clip-path 1.2s var(--ease) .1s;clip-path:inset(0 0 0 0)}
+#loader.done{clip-path:inset(0 0 100% 0)}
+#loader img{width:120px;animation:badgeIn 1.1s var(--ease) both}
+#loader .bar{position:absolute;bottom:18%;width:160px;height:2px;background:var(--line);overflow:hidden}
+#loader .bar i{display:block;height:100%;background:var(--yellow);animation:load 1.3s var(--ease) forwards}
+@keyframes badgeIn{from{transform:scale(.3) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes load{from{width:0}to{width:100%}}
+
+/* ---------- Nav ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,backdrop-filter .4s,transform .5s var(--ease)}
+header.scrolled{background:rgba(5,8,13,.75);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.hide{transform:translateY(-100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.brand{display:flex;align-items:center;gap:.7rem;font-family:var(--display);font-size:1.35rem;color:#fff;letter-spacing:.04em}
+.brand img{width:46px;transition:transform .8s var(--ease)}
+.brand:hover img{transform:rotate(360deg)}
+.nav ul{display:flex;gap:2.2rem;list-style:none}
+.nav ul a{font-weight:600;font-size:.92rem;color:#c3d2e0;position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--yellow);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+
+/* ---------- 2. HERO: letterbox bars, Ken Burns zoom, parallax, foam particles ---------- */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:-6% 0;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%;animation:kenburns 22s ease-in-out infinite alternate;filter:saturate(1.05) contrast(1.08)}
+@keyframes kenburns{from{transform:scale(1.18) translate(2%,1%)}to{transform:scale(1.02) translate(-1%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(90deg,rgba(5,8,13,.92) 0%,rgba(5,8,13,.55) 45%,rgba(5,8,13,.15) 100%),
+  linear-gradient(0deg,var(--night) 0%,transparent 35%)}
+.letterbox{position:absolute;left:0;right:0;height:13vh;background:#000;z-index:3;transition:transform 1.6s var(--ease) 1.3s}
+.letterbox.top{top:0}.letterbox.bot{bottom:0}
+body.ready .letterbox.top{transform:translateY(-100%)}
+body.ready .letterbox.bot{transform:translateY(100%)}
+#foam{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-content{position:relative;z-index:4}
+.hero h1{font-size:clamp(3.6rem,11vw,9.5rem);margin:1rem 0 1.4rem;position:relative}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+body.ready .hero h1 .line span{transform:none}
+body.ready .hero h1 .line:nth-child(2) span{transition-delay:.15s}
+.hero h1 .y{color:var(--yellow)}
+/* light sweep across the headline, like a reflection on fresh paint */
+.shine{background:linear-gradient(100deg,#fff 40%,#bfe9ff 48%,#fff 50%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 5s ease-in-out 3s infinite}
+@keyframes sweep{0%{background-position:150% 0}40%,100%{background-position:-50% 0}}
+.hero p.sub{max-width:470px;font-size:1.15rem;color:#c3d2e0}
+.hero .cta{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap}
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+body.ready .fade-up{opacity:1;transform:none}
+body.ready .d1{transition-delay:.5s}body.ready .d2{transition-delay:.7s}body.ready .d3{transition-delay:.9s}
+.scroll-cue{position:absolute;z-index:4;bottom:7vh;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.7rem;letter-spacing:.3em;color:var(--muted)}
+.scroll-cue i{width:1px;height:50px;background:linear-gradient(var(--yellow),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- 3. MARQUEE ticker ---------- */
+.ticker{background:var(--yellow);color:#111;transform:rotate(-2deg) scale(1.05);margin:-2.2rem 0 0;position:relative;z-index:5;overflow:hidden;padding:.9rem 0}
+.ticker-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.ticker span{font-family:var(--display);font-size:1.6rem;text-transform:uppercase;padding:0 1.5rem;white-space:nowrap}
+.ticker span::after{content:"✦";margin-left:3rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Generic scroll reveal ---------- */
+section{position:relative;padding:8rem 0}
+.reveal{opacity:0;transform:translateY(60px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.head-split{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:end;margin-bottom:4rem}
+.head-split p{color:var(--muted)}
+
+/* ---------- 4. GALLERY: clip-path wipe reveal + hover zoom ---------- */
+.gallery{display:grid;grid-template-columns:1.3fr .7fr .7fr;grid-template-rows:260px 260px;gap:1.2rem}
+.shot{position:relative;overflow:hidden;border-radius:18px;clip-path:inset(100% 0 0 0 round 18px);transition:clip-path 1.4s var(--ease)}
+.shot.in{clip-path:inset(0 0 0 0 round 18px)}
+.shot:nth-child(1){grid-row:span 2}
+.shot img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);transition:transform 1.8s var(--ease)}
+.shot.in img{transform:scale(1)}
+.shot:hover img{transform:scale(1.08)}
+.shot figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(5,8,13,.7);backdrop-filter:blur(6px);padding:.4rem .9rem;border-radius:999px;font-size:.8rem;font-weight:600;color:#fff}
+.shot.wide{grid-column:span 2}
+
+/* ---------- Wavy dividers (animated) ---------- */
+.wave{position:absolute;left:0;width:200%;height:90px;z-index:2;animation:waveMove 14s linear infinite}
+.wave.top{top:-1px}.wave.bottom{bottom:-1px;transform:scaleY(-1)}
+@keyframes waveMove{to{translate:-50% 0}}
+
+/* ---------- 5. STORY: pinned section, logo crew comes alive ---------- */
+.story{background:var(--ice);color:#1b2836;overflow:hidden;padding:10rem 0}
+.story h2{color:#0b121c}
+.story .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.story p{color:#4a5b6d;font-size:1.08rem;margin:1.2rem 0}
+.crew{position:relative}
+.crew img{width:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18));will-change:transform}
+.crew .ring{position:absolute;inset:8%;border:2px dashed rgba(41,168,224,.35);border-radius:50%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:flex;gap:2.5rem;margin-top:2rem}
+.stats b{font-family:var(--display);font-size:3rem;color:#0b121c;display:block;line-height:1}
+.stats small{color:#6b7c8f;font-weight:600}
+
+/* ---------- 6. SERVICES with 3D tilt cards ---------- */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.svc{background:linear-gradient(160deg,var(--night-2),#070b11);border:1px solid var(--line);border-radius:20px;padding:2rem 1.6rem;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .3s;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,194,26,.14),transparent 45%);opacity:0;transition:opacity .3s}
+.svc:hover{border-color:rgba(255,194,26,.4)}
+.svc:hover::before{opacity:1}
+.svc .num{font-family:var(--display);font-size:3.2rem;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.25);line-height:1}
+.svc h3{font-size:1.6rem;margin:1.2rem 0 .6rem;transform:translateZ(30px)}
+.svc p{color:var(--muted);font-size:.95rem}
+
+/* ---------- PRICING ---------- */
+.pricing{background:radial-gradient(ellipse at 50% 0%,rgba(41,168,224,.14),transparent 60%)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;align-items:stretch}
+.plan{border-radius:24px;padding:2.4rem 2rem;background:var(--night-2);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s}
+.plan:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.plan.hot{background:linear-gradient(170deg,#12304a,#0b121c 60%);border-color:var(--sky)}
+.plan .tag{align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.15em;background:var(--yellow);color:#111;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem}
+.plan h3{font-size:2rem}
+.price{font-family:var(--display);font-size:3.6rem;color:#fff;margin:1rem 0 .2rem}
+.price small{font-family:var(--body);font-size:.95rem;color:var(--muted)}
+.plan ul{list-style:none;margin:1.4rem 0 2rem;flex:1}
+.plan li{padding:.55rem 0 .55rem 1.8rem;position:relative;border-bottom:1px solid var(--line);font-size:.95rem}
+.plan li::before{content:"";position:absolute;left:0;top:.95rem;width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 10px var(--sky)}
+.plan .btn{justify-content:center}
+
+/* ---------- REVIEWS: auto-drifting carousel ---------- */
+.reviews{background:var(--ice);color:#1b2836;overflow:hidden;padding:10rem 0}
+.reviews h2{color:#0b121c}
+.rv-track{display:flex;gap:1.4rem;width:max-content;animation:marquee 45s linear infinite}
+.rv-track:hover{animation-play-state:paused}
+.rv{width:360px;background:#fff;border-radius:20px;padding:2rem;box-shadow:0 15px 40px rgba(11,18,28,.08)}
+.rv .stars{color:var(--yellow);letter-spacing:3px}
+.rv p{margin:.8rem 0 1.2rem;color:#3c4d5f}
+.rv b{color:#0b121c}.rv small{display:block;color:#8193a6}
+
+/* ---------- WHY US comparison ---------- */
+.versus{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:center}
+.vs-card{border-radius:24px;padding:2.4rem;border:1px solid var(--line);background:var(--night-2)}
+.vs-card.good{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow),0 30px 80px rgba(255,194,26,.08)}
+.vs-card h3{font-size:1.7rem;margin-bottom:1.4rem;display:flex;align-items:center;gap:.8rem}
+.vs-card h3 img{width:42px}
+.vs-card li{list-style:none;padding:.6rem 0;border-bottom:1px solid var(--line);display:flex;gap:.8rem}
+.vs-card li::before{content:"✓";color:var(--yellow);font-weight:800}
+.vs-card.bad li::before{content:"✕";color:#e5484d}
+.vs-card.bad{opacity:.7}
+.vs-badge{font-family:var(--display);font-size:2rem;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#111;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,194,26,.5)}50%{box-shadow:0 0 0 22px rgba(255,194,26,0)}}
+
+/* ---------- CONTACT / BOOK ---------- */
+.book-card{position:relative;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:var(--night-2);border:1px solid var(--line)}
+.book-img{position:relative;min-height:520px}
+.book-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% center}
+.book-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,var(--night-2))}
+form{padding:3rem}
+form h2{font-size:3rem;margin-bottom:.5rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.1rem 0 .4rem}
+input,select,textarea{width:100%;padding:.85rem 1rem;border-radius:12px;border:1px solid var(--line);background:#070b11;color:#fff;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--yellow)}
+form .btn{margin-top:1.6rem;width:100%;justify-content:center}
+.ok{display:none;margin-top:1rem;color:var(--yellow);font-weight:700}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.4rem}
+.info div{background:var(--night-2);border:1px solid var(--line);border-radius:18px;padding:1.4rem}
+.info small{display:block;color:var(--yellow);font-weight:700;letter-spacing:.15em;font-size:.72rem;margin-bottom:.3rem}
+
+footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
+.foot{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;align-items:center}
+.foot .big{font-family:var(--display);font-size:clamp(3rem,10vw,8rem);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18);text-transform:uppercase}
+.copy{color:var(--muted);font-size:.85rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+/* ---------- Floating book button ---------- */
+.fab{position:fixed;right:1.4rem;bottom:1.4rem;z-index:40;width:64px;height:64px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(0);transition:transform .5s var(--ease)}
+.fab.show{transform:scale(1)}
+.fab img{width:50px;border-radius:50%}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .nav ul{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:rgba(5,8,13,.97);border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}.nav ul a{display:block;padding:1rem 4%}
+  .burger{display:block}.nav .btn{display:none}
+  .head-split,.story .grid2,.book-card,.versus{grid-template-columns:1fr}
+  .vs-badge{margin:auto}
+  .services{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .shot{height:220px}.shot:nth-child(1){grid-row:auto;grid-column:span 2;height:340px}
+  .book-img{min-height:280px}.book-img::after{background:linear-gradient(0deg,var(--night-2),transparent 60%)}
+  .info{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .services,.row{grid-template-columns:1fr}
+  section{padding:6rem 0}
+  form{padding:2rem 1.4rem}
+  .stats{gap:1.4rem}
+}
+/* Respect users who turn off motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.fade-up,.shot{opacity:1!important;transform:none!important;clip-path:none!important}
+  .hero h1 .line span,.shot img{transform:none!important}
+  .letterbox{display:none}
+}
+</style>
+</head>
+<body class="loading">
+
+<div id="loader"><img src="assets/logo-badge.png" alt=""><div class="bar"><i></i></div></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="brand"><img src="assets/logo-badge.png" alt="Detail Delight logo">Detail Delight</a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <ul id="menu">
+      <li><a href="#gallery">Our Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#book">Contact</a></li>
+    </ul>
+    <a href="#book" class="btn btn-y magnetic">Book Today <span class="arr">→</span></a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"><img src="assets/hero.webp" alt="Black sedan covered in snow foam inside the Detail Delight wash bay"></div>
+  <canvas id="foam"></canvas>
+  <div class="letterbox top"></div><div class="letterbox bot"></div>
+  <div class="wrap hero-content">
+    <p class="kicker fade-up d1">Snow Foam · Hand Wash · Detailing</p>
+    <h1><span class="line"><span class="shine">Foam it.</span></span><span class="line"><span class="y">Shine it.</span></span></h1>
+    <p class="sub fade-up d2">Every car gets a thick snow-foam bath, a careful hand wash and a finish that makes heads turn. Come in dusty, drive out delighted.</p>
+    <div class="cta fade-up d3">
+      <a href="#book" class="btn btn-y magnetic">Book a Wash <span class="arr">→</span></a>
+      <a href="#gallery" class="btn btn-o">See Our Work</a>
+    </div>
+  </div>
+  <div class="scroll-cue">SCROLL<i></i></div>
+</section>
+
+<div class="ticker"><div class="ticker-track" id="ticker">
+  <span>Snow Foam Wash</span><span>Interior Detailing</span><span>Ceramic Coating</span><span>Paint Polishing</span><span>Engine Bay Clean</span><span>Alloy Wheel Care</span>
+</div></div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="head-split reveal">
+      <div><p class="kicker">Inside the bay</p><h2>Have a look at<br>our car washes</h2></div>
+      <p>Real cars, real foam, real results. Here's a glimpse of what happens inside the Detail Delight bay every day.</p>
+    </div>
+    <div class="gallery">
+      <figure class="shot"><img src="assets/hero.webp" alt="Foam-covered sedan" style="object-position:55% 70%"><figcaption>Snow foam pre-wash</figcaption></figure>
+      <figure class="shot"><img src="assets/hero.webp" alt="Alloy wheel close-up" style="object-position:42% 85%;transform-origin:42% 85%"><figcaption>Wheel detail</figcaption></figure>
+      <figure class="shot"><img src="assets/hero.webp" alt="Open hood" style="object-position:72% 45%"><figcaption>Engine bay</figcaption></figure>
+      <figure class="shot wide"><img src="assets/hero.webp" alt="Wash bay roof lights" style="object-position:50% 12%"><figcaption>Our covered wash bay</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- STORY with logo crew -->
+<section class="story" id="about">
+  <svg class="wave top" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="#05080d" d="M0 0h2400v40c-100 0-200 40-300 40S1900 40 1800 40s-200 40-300 40-200-40-300-40-200 40-300 40S700 40 600 40 400 80 300 80 100 40 0 40z"/></svg>
+  <div class="wrap grid2">
+    <div class="reveal">
+      <p class="kicker" style="color:var(--sky)">Why we do it</p>
+      <h2>A whole crew<br>for your car</h2>
+      <p>At Detail Delight, your car isn't pushed through a machine. A team works on it by hand, panel by panel, wheel by wheel, until it shines.</p>
+      <p>We use pH-neutral snow foam, soft microfibre and the two-bucket method, so dirt comes off without scratching your paint.</p>
+      <div class="stats">
+        <div><b data-count="2500" data-suffix="+">0</b><small>Cars washed</small></div>
+        <div><b data-count="4.9" data-dec="1" data-suffix="★">0</b><small>Customer rating</small></div>
+        <div><b data-count="100" data-suffix="%">0</b><small>Hand finished</small></div>
+      </div>
+    </div>
+    <div class="crew reveal"><div class="ring"></div><img id="crewImg" src="assets/logo-full.png" alt="Detail Delight crew washing a car (logo illustration)"></div>
+  </div>
+  <svg class="wave bottom" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="#05080d" d="M0 0h2400v40c-100 0-200 40-300 40S1900 40 1800 40s-200 40-300 40-200-40-300-40-200 40-300 40S700 40 600 40 400 80 300 80 100 40 0 40z"/></svg>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="head-split reveal">
+      <div><p class="kicker">What we do</p><h2>Services</h2></div>
+      <p>From a quick weekly foam wash to a full showroom detail, pick what your car needs.</p>
+    </div>
+    <div class="services">
+      <div class="svc reveal tilt"><div class="num">01</div><h3>Foam Wash</h3><p>Thick snow-foam pre-soak lifts dirt off before we touch the paint, then a careful hand wash and dry.</p></div>
+      <div class="svc reveal tilt"><div class="num">02</div><h3>Interior Detail</h3><p>Vacuum, seat shampoo, dashboard and vent cleaning, and glass inside and out.</p></div>
+      <div class="svc reveal tilt"><div class="num">03</div><h3>Polish &amp; Coat</h3><p>Machine polishing removes swirls, then a ceramic coating locks in the gloss.</p></div>
+      <div class="svc reveal tilt"><div class="num">04</div><h3>Engine &amp; Wheels</h3><p>Safe engine bay degreasing, alloy deep-clean, and tyre dressing for a fresh look.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="head-split reveal" style="grid-template-columns:1fr;text-align:center">
+      <div><p class="kicker">Packages</p><h2>Car wash pricing</h2></div>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Foam Wash</h3>
+        <div class="price">₹399 <small>/ hatchback</small></div>
+        <ul><li>Snow foam pre-wash</li><li>Two-bucket hand wash</li><li>Wheel &amp; tyre clean</li><li>Microfibre dry</li></ul>
+        <a href="#book" class="btn btn-o" data-pkg="Foam Wash">Choose</a>
+      </div>
+      <div class="plan hot reveal">
+        <span class="tag">MOST POPULAR</span>
+        <h3>Delight Combo</h3>
+        <div class="price">₹899 <small>/ hatchback</small></div>
+        <ul><li>Everything in Foam Wash</li><li>Full interior vacuum</li><li>Dashboard &amp; door panels</li><li>Glass inside &amp; out</li><li>Tyre dressing &amp; spray wax</li></ul>
+        <a href="#book" class="btn btn-y" data-pkg="Delight Combo">Choose</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Showroom Detail</h3>
+        <div class="price">₹2,999 <small>/ hatchback</small></div>
+        <ul><li>Everything in Combo</li><li>Seat &amp; carpet shampoo</li><li>Machine polish</li><li>Engine bay detail</li><li>Paint sealant</li></ul>
+        <a href="#book" class="btn btn-o" data-pkg="Showroom Detail">Choose</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <svg class="wave top" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="#05080d" d="M0 0h2400v40c-100 0-200 40-300 40S1900 40 1800 40s-200 40-300 40-200-40-300-40-200 40-300 40S700 40 600 40 400 80 300 80 100 40 0 40z"/></svg>
+  <div class="wrap reveal" style="text-align:center;margin-bottom:3.5rem"><p class="kicker" style="color:var(--sky)">Sample reviews</p><h2>Our happy clients</h2></div>
+  <div class="rv-track" id="rvTrack">
+    <div class="rv"><div class="stars">★★★★★</div><p>"The foam wash is amazing to watch, and my car hasn't looked this good since I bought it."</p><b>Customer name</b><small>Delight Combo</small></div>
+    <div class="rv"><div class="stars">★★★★★</div><p>"Very careful with my black car. No swirl marks, just a deep shine. Will be coming back every month."</p><b>Customer name</b><small>Showroom Detail</small></div>
+    <div class="rv"><div class="stars">★★★★★</div><p>"Friendly team, quick service and a fair price. The interior smells fresh too."</p><b>Customer name</b><small>Foam Wash</small></div>
+    <div class="rv"><div class="stars">★★★★★</div><p>"Engine bay looks brand new. These guys clearly love cars."</p><b>Customer name</b><small>Engine &amp; Wheels</small></div>
+  </div>
+  <svg class="wave bottom" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="#05080d" d="M0 0h2400v40c-100 0-200 40-300 40S1900 40 1800 40s-200 40-300 40-200-40-300-40-200 40-300 40S700 40 600 40 400 80 300 80 100 40 0 40z"/></svg>
+</section>
+
+<!-- WHY US -->
+<section>
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;margin-bottom:3.5rem"><p class="kicker">The difference</p><h2>Why Detail Delight</h2></div>
+    <div class="versus">
+      <div class="vs-card good reveal">
+        <h3><img src="assets/logo-badge.png" alt="">Detail Delight</h3>
+        <ul><li>Snow foam pre-wash on every car</li><li>Hand wash with soft microfibre</li><li>pH-neutral, paint-safe products</li><li>Clear prices, no surprises</li><li>Covered, well-lit wash bay</li></ul>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="vs-card bad reveal">
+        <h3>Other car washes</h3>
+        <ul><li>Dry rubbing that scratches paint</li><li>Harsh, cheap detergents</li><li>Rushed jobs, missed spots</li><li>Hidden extra charges</li><li>Open-air, dusty wash areas</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="book-card reveal">
+      <div class="book-img"><img src="assets/hero.webp" alt=""></div>
+      <form onsubmit="return book(event)">
+        <p class="kicker">Book your slot</p>
+        <h2>Let's get it shining</h2>
+        <div class="row">
+          <div><label for="n">Name</label><input id="n" required></div>
+          <div><label for="p">Phone</label><input id="p" type="tel" required></div>
+        </div>
+        <div class="row">
+          <div><label for="pkg">Package</label><select id="pkg"><option>Foam Wash</option><option selected>Delight Combo</option><option>Showroom Detail</option><option>Not sure yet</option></select></div>
+          <div><label for="v">Vehicle</label><select id="v"><option>Hatchback</option><option>Sedan</option><option>SUV / MUV</option><option>Bike</option></select></div>
+        </div>
+        <label for="d">Preferred date</label><input id="d" type="date" required>
+        <button class="btn btn-y magnetic" type="submit">Send on WhatsApp <span class="arr">→</span></button>
+        <p class="ok" id="ok">Opening WhatsApp with your booking…</p>
+      </form>
+    </div>
+    <div class="info">
+      <div class="reveal"><small>LOCATION</small>Add your address here</div>
+      <div class="reveal"><small>CALL / WHATSAPP</small><a href="tel:+910000000000">+91 00000 00000</a></div>
+      <div class="reveal"><small>HOURS</small>Mon–Sun · 8:00 AM – 7:00 PM</div>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <div class="foot"><div class="big">Stay<br>Shiny.</div><img src="assets/logo-full.png" alt="" style="width:220px"></div>
+      <div class="copy"><span>© <span id="yr"></span> Detail Delight Car Wash</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+</section>
+
+<a href="#book" class="fab" id="fab" aria-label="Book a wash"><img src="assets/logo-badge.png" alt=""></a>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WHATSAPP = '910000000000'; // ← your friend's WhatsApp number, country code first, no +
+
+/* 1. Preloader → curtain lift → hero letterbox opens */
+addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('done');
+    document.body.classList.remove('loading');
+    document.body.classList.add('ready');
+  }, reduce ? 0 : 1400);
+});
+
+/* 2. Foam bubbles rising in the hero (canvas) */
+(() => {
+  if (reduce) return;
+  const c = document.getElementById('foam'), x = c.getContext('2d');
+  let W, H, bubbles = [];
+  const size = () => { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; };
+  size(); addEventListener('resize', size);
+  const make = (y) => ({x: Math.random()*W, y: y ?? H + 20, r: 2 + Math.random()*9, s: .3 + Math.random()*.9, w: Math.random()*Math.PI*2});
+  for (let i = 0; i < 55; i++) bubbles.push(make(Math.random()*H));
+  (function tick(){
+    x.clearRect(0,0,W,H);
+    for (const b of bubbles){
+      b.y -= b.s; b.w += .02; const bx = b.x + Math.sin(b.w)*12;
+      const g = x.createRadialGradient(bx-b.r*.3, b.y-b.r*.3, b.r*.1, bx, b.y, b.r);
+      g.addColorStop(0,'rgba(255,255,255,.85)'); g.addColorStop(.6,'rgba(200,235,255,.12)'); g.addColorStop(1,'rgba(255,255,255,.35)');
+      x.beginPath(); x.arc(bx, b.y, b.r, 0, 7); x.fillStyle = g; x.fill();
+      if (b.y < -20) Object.assign(b, make());
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* Duplicate marquee content so the loop is seamless */
+['ticker','rvTrack'].forEach(id => { const t = document.getElementById(id); t.innerHTML += t.innerHTML; });
+
+/* Scroll reveals (staggered) + gallery wipes + counters */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, sibs = [...el.parentElement.children].filter(s => s.classList.contains(el.classList[0]));
+  el.style.transitionDelay = (sibs.indexOf(el) * 0.12) + 's';
+  el.classList.add('in');
+  el.querySelectorAll('[data-count]').forEach(countUp);
+  io.unobserve(el);
+}), {threshold: .18});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+/* Gallery: fully-clipped tiles don't register as visible, so watch the grid and wipe tiles in one by one */
+const gio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  [...e.target.children].forEach((s, i) => { s.style.transitionDelay = i*0.18 + 's'; s.classList.add('in'); });
+  gio.unobserve(e.target);
+}), {threshold: .15});
+document.querySelectorAll('.gallery').forEach(g => gio.observe(g));
+
+function countUp(el){
+  const end = +el.dataset.count, dec = +(el.dataset.dec||0), suf = el.dataset.suffix||'', t0 = performance.now(), dur = 1800;
+  (function step(t){
+    const p = Math.min((t - t0)/dur, 1), e = 1 - Math.pow(1-p, 4);
+    el.textContent = (end*e).toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec}) + suf;
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* Scroll-linked motion: hero parallax, header hide/show, logo crew drift, FAB */
+const heroBg = document.getElementById('heroBg'), header = document.getElementById('top'),
+      crew = document.getElementById('crewImg'), fab = document.getElementById('fab');
+let lastY = 0;
+addEventListener('scroll', () => {
+  const y = scrollY;
+  if (!reduce) {
+    heroBg.style.transform = `translateY(${y*0.35}px)`;
+    const r = crew.getBoundingClientRect(), p = (r.top + r.height/2 - innerHeight/2) / innerHeight;
+    crew.style.transform = `rotate(${p*-18}deg) translateY(${p*40}px)`;
+  }
+  header.classList.toggle('scrolled', y > 40);
+  header.classList.toggle('hide', y > 500 && y > lastY);
+  fab.classList.toggle('show', y > innerHeight);
+  lastY = y;
+}, {passive:true});
+
+/* 3D tilt + spotlight on service cards */
+if (!reduce && matchMedia('(hover:hover)').matches) {
+  document.querySelectorAll('.tilt').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect(), px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+      card.style.transform = `perspective(800px) rotateY(${(px-.5)*14}deg) rotateX(${(.5-py)*14}deg)`;
+      card.style.setProperty('--mx', px*100+'%'); card.style.setProperty('--my', py*100+'%');
+    });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+  });
+  /* Magnetic buttons */
+  document.querySelectorAll('.magnetic').forEach(b => {
+    b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`; });
+    b.addEventListener('mouseleave', () => b.style.transform = '');
+  });
+}
+
+/* Booking: package buttons prefill form; submit opens WhatsApp */
+document.querySelectorAll('[data-pkg]').forEach(b => b.addEventListener('click', () => document.getElementById('pkg').value = b.dataset.pkg));
+document.getElementById('d').min = new Date().toISOString().split('T')[0];
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+document.getElementById('yr').textContent = new Date().getFullYear();
+function book(e){
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  const msg = `Hi Detail Delight! I'd like to book a ${v('pkg')} for my ${v('v')} on ${v('d')}.\nName: ${v('n')}\nPhone: ${v('p')}`;
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, ok = document.getElementById('ok');
+  ok.innerHTML = 'Your booking message is ready: <a style="text-decoration:underline" target="_blank" rel="noopener">open WhatsApp</a>';
+  ok.querySelector('a').href = url; ok.style.display = 'block';
+  try { window.open(url, '_blank'); } catch (_) {}
+  return false;
+}
+</script>
+</body>
+</html>
