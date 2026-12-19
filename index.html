@@ -151,7 +151,22 @@ section{position:relative;padding:8rem 0}
 .plan:hover{transform:translateY(-10px);box-shadow:0 30px 60px rgba(0,0,0,.4)}
 .plan.hot{background:linear-gradient(170deg,#12304a,#0b121c 60%);border-color:var(--sky)}
 .plan .tag{align-self:flex-start;font-size:.7rem;font-weight:800;letter-spacing:.15em;background:var(--yellow);color:#111;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem}
-.plan h3{font-size:2rem}
+.plan h3{font-size:1.75rem;line-height:1.05}
+.vswitch{display:flex;justify-content:center;gap:.4rem;margin:-1.5rem auto 3rem;padding:.4rem;background:var(--night-2);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;flex-wrap:wrap}
+.vswitch button{font:700 .95rem var(--body);color:var(--text);background:none;border:0;padding:.75rem 1.4rem;min-height:44px;border-radius:999px;cursor:pointer;transition:background .35s var(--ease),color .35s}
+.vswitch button[aria-selected=true]{background:var(--yellow);color:#111}
+.vswitch button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.amt{display:inline-block;transition:transform .45s var(--ease),opacity .3s}
+.amt.flip{transform:translateY(-40%) rotateX(80deg);opacity:0}
+.ptable{margin-top:3rem;overflow-x:auto;border:1px solid var(--line);border-radius:20px}
+.ptable table{width:100%;border-collapse:collapse;min-width:560px}
+.ptable th,.ptable td{padding:1rem 1.2rem;text-align:center;border-bottom:1px solid var(--line)}
+.ptable thead th{background:var(--yellow);color:#111;font-weight:800;font-size:.85rem}
+.ptable tbody th{text-align:left;color:#fff;font-weight:700}
+.ptable td{font-family:var(--display);font-size:1.4rem;color:#fff}
+.ptable tbody tr:last-child>*{border-bottom:0}
+.ptable tbody tr{transition:background .3s}
+.ptable tbody tr.on{background:rgba(255,194,26,.1)}
 .price{font-family:var(--display);font-size:3.6rem;color:#fff;margin:1rem 0 .2rem}
 .price small{font-family:var(--body);font-size:.95rem;color:var(--muted)}
 .plan ul{list-style:none;margin:1.4rem 0 2rem;flex:1}
@@ -225,6 +240,8 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
 }
 @media (max-width:560px){
   .services,.row{grid-template-columns:1fr}
+  .vswitch{width:100%;flex-wrap:nowrap;gap:.2rem;padding:.3rem}
+  .vswitch button{flex:1;padding:.6rem .4rem;font-size:.82rem;line-height:1.15}
   section{padding:6rem 0}
   form{padding:2rem 1.4rem}
   .stats{gap:1.4rem}
@@ -336,26 +353,40 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
     <div class="head-split reveal" style="grid-template-columns:1fr;text-align:center">
       <div><p class="kicker">Packages</p><h2>Car wash pricing</h2></div>
     </div>
+    <div class="vswitch reveal" role="tablist" aria-label="Choose your vehicle type">
+      <button role="tab" aria-selected="true" data-car="0">Hatchback</button>
+      <button role="tab" aria-selected="false" data-car="1">Crossover &amp; Sedan</button>
+      <button role="tab" aria-selected="false" data-car="2">SUV</button>
+    </div>
     <div class="plans">
       <div class="plan reveal">
-        <h3>Foam Wash</h3>
-        <div class="price">₹399 <small>/ hatchback</small></div>
-        <ul><li>Snow foam pre-wash</li><li>Two-bucket hand wash</li><li>Wheel &amp; tyre clean</li><li>Microfibre dry</li></ul>
-        <a href="#book" class="btn btn-o" data-pkg="Foam Wash">Choose</a>
+        <h3>Exterior Wash</h3>
+        <div class="price">₹<span class="amt" data-prices="250,350,450">250</span> <small class="per">/ hatchback</small></div>
+        <ul><li>Snow foam exterior wash</li><li>Rinse &amp; dry</li></ul>
+        <a href="#book" class="btn btn-o" data-pkg="Exterior Wash">Choose</a>
       </div>
       <div class="plan hot reveal">
-        <span class="tag">MOST POPULAR</span>
-        <h3>Delight Combo</h3>
-        <div class="price">₹899 <small>/ hatchback</small></div>
-        <ul><li>Everything in Foam Wash</li><li>Full interior vacuum</li><li>Dashboard &amp; door panels</li><li>Glass inside &amp; out</li><li>Tyre dressing &amp; spray wax</li></ul>
-        <a href="#book" class="btn btn-y" data-pkg="Delight Combo">Choose</a>
+        <h3>Interior + Exterior + Polish</h3>
+        <div class="price">₹<span class="amt" data-prices="350,450,550">350</span> <small class="per">/ hatchback</small></div>
+        <ul><li>Snow foam exterior wash</li><li>Interior cleaning</li><li>Polish</li></ul>
+        <a href="#book" class="btn btn-y" data-pkg="Interior + Exterior + Polish">Choose</a>
       </div>
       <div class="plan reveal">
-        <h3>Showroom Detail</h3>
-        <div class="price">₹2,999 <small>/ hatchback</small></div>
-        <ul><li>Everything in Combo</li><li>Seat &amp; carpet shampoo</li><li>Machine polish</li><li>Engine bay detail</li><li>Paint sealant</li></ul>
-        <a href="#book" class="btn btn-o" data-pkg="Showroom Detail">Choose</a>
+        <h3>Underbody + Full Wash + Polish</h3>
+        <div class="price">₹<span class="amt" data-prices="450,550,650">450</span> <small class="per">/ hatchback</small></div>
+        <ul><li>Underbody wash</li><li>Full interior &amp; exterior wash</li><li>Polish</li></ul>
+        <a href="#book" class="btn btn-o" data-pkg="Underbody + Full Wash + Polish">Choose</a>
       </div>
+    </div>
+    <div class="ptable reveal">
+      <table>
+        <thead><tr><th>Car type</th><th>Only exterior</th><th>Interior + exterior + polish</th><th>Underbody + full wash + polish</th></tr></thead>
+        <tbody>
+          <tr><th>Hatchback</th><td>₹250</td><td>₹350</td><td>₹450</td></tr>
+          <tr><th>Crossover &amp; Sedan</th><td>₹350</td><td>₹450</td><td>₹550</td></tr>
+          <tr><th>SUV</th><td>₹450</td><td>₹550</td><td>₹650</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -365,9 +396,9 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
   <svg class="wave top" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="#05080d" d="M0 0h2400v40c-100 0-200 40-300 40S1900 40 1800 40s-200 40-300 40-200-40-300-40-200 40-300 40S700 40 600 40 400 80 300 80 100 40 0 40z"/></svg>
   <div class="wrap reveal" style="text-align:center;margin-bottom:3.5rem"><p class="kicker" style="color:var(--sky)">Sample reviews</p><h2>Our happy clients</h2></div>
   <div class="rv-track" id="rvTrack">
-    <div class="rv"><div class="stars">★★★★★</div><p>"The foam wash is amazing to watch, and my car hasn't looked this good since I bought it."</p><b>Customer name</b><small>Delight Combo</small></div>
-    <div class="rv"><div class="stars">★★★★★</div><p>"Very careful with my black car. No swirl marks, just a deep shine. Will be coming back every month."</p><b>Customer name</b><small>Showroom Detail</small></div>
-    <div class="rv"><div class="stars">★★★★★</div><p>"Friendly team, quick service and a fair price. The interior smells fresh too."</p><b>Customer name</b><small>Foam Wash</small></div>
+    <div class="rv"><div class="stars">★★★★★</div><p>"The foam wash is amazing to watch, and my car hasn't looked this good since I bought it."</p><b>Customer name</b><small>Interior + Exterior + Polish</small></div>
+    <div class="rv"><div class="stars">★★★★★</div><p>"Very careful with my black car. No swirl marks, just a deep shine. Will be coming back every month."</p><b>Customer name</b><small>Underbody + Full Wash + Polish</small></div>
+    <div class="rv"><div class="stars">★★★★★</div><p>"Friendly team, quick service and a fair price. The interior smells fresh too."</p><b>Customer name</b><small>Exterior Wash</small></div>
     <div class="rv"><div class="stars">★★★★★</div><p>"Engine bay looks brand new. These guys clearly love cars."</p><b>Customer name</b><small>Engine &amp; Wheels</small></div>
   </div>
   <svg class="wave bottom" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="#05080d" d="M0 0h2400v40c-100 0-200 40-300 40S1900 40 1800 40s-200 40-300 40-200-40-300-40-200 40-300 40S700 40 600 40 400 80 300 80 100 40 0 40z"/></svg>
@@ -404,8 +435,8 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
           <div><label for="p">Phone</label><input id="p" type="tel" required></div>
         </div>
         <div class="row">
-          <div><label for="pkg">Package</label><select id="pkg"><option>Foam Wash</option><option selected>Delight Combo</option><option>Showroom Detail</option><option>Not sure yet</option></select></div>
-          <div><label for="v">Vehicle</label><select id="v"><option>Hatchback</option><option>Sedan</option><option>SUV / MUV</option><option>Bike</option></select></div>
+          <div><label for="pkg">Package</label><select id="pkg"><option>Exterior Wash</option><option selected>Interior + Exterior + Polish</option><option>Underbody + Full Wash + Polish</option><option>Not sure yet</option></select></div>
+          <div><label for="v">Vehicle</label><select id="v"><option>Hatchback</option><option>Crossover / Sedan</option><option>SUV</option></select></div>
         </div>
         <label for="d">Preferred date</label><input id="d" type="date" required>
         <button class="btn btn-y magnetic" type="submit">Send on WhatsApp <span class="arr">→</span></button>
@@ -414,7 +445,7 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
     </div>
     <div class="info">
       <div class="reveal"><small>LOCATION</small>Add your address here</div>
-      <div class="reveal"><small>CALL / WHATSAPP</small><a href="tel:+910000000000">+91 00000 00000</a></div>
+      <div class="reveal"><small>CALL / WHATSAPP</small><a href="tel:+919110655702">+91 91106 55702</a></div>
       <div class="reveal"><small>HOURS</small>Mon–Sun · 8:00 AM – 7:00 PM</div>
     </div>
   </div>
@@ -430,7 +461,7 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
 
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const WHATSAPP = '910000000000'; // ← your friend's WhatsApp number, country code first, no +
+const WHATSAPP = '919110655702'; // WhatsApp number, country code first, no +
 
 /* 1. Preloader → curtain lift → hero letterbox opens */
 addEventListener('load', () => {
@@ -526,6 +557,29 @@ if (!reduce && matchMedia('(hover:hover)').matches) {
       b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`; });
     b.addEventListener('mouseleave', () => b.style.transform = '');
   });
+}
+
+/* Pricing: vehicle switch flips the prices and highlights the table row */
+{
+  const tabs = [...document.querySelectorAll('.vswitch button')], amts = document.querySelectorAll('.amt'),
+        pers = document.querySelectorAll('.per'), rows = document.querySelectorAll('.ptable tbody tr'),
+        names = ['hatchback','crossover / sedan','SUV'], vSel = ['Hatchback','Crossover / Sedan','SUV'];
+  const pick = i => {
+    tabs.forEach((t, j) => t.setAttribute('aria-selected', j === i));
+    rows.forEach((r, j) => r.classList.toggle('on', j === i));
+    pers.forEach(p => p.textContent = '/ ' + names[i]);
+    document.getElementById('v').value = vSel[i];
+    amts.forEach(a => {
+      a.classList.add('flip');
+      setTimeout(() => { a.textContent = a.dataset.prices.split(',')[i]; a.classList.remove('flip'); }, reduce ? 0 : 220);
+    });
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => pick(i)));
+  document.querySelector('.vswitch').addEventListener('keydown', e => {
+    const i = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (i + (e.key === 'ArrowRight' ? 1 : 2)) % 3; pick(n); tabs[n].focus(); }
+  });
+  rows[0].classList.add('on');
 }
 
 /* Booking: package buttons prefill form; submit opens WhatsApp */
