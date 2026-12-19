@@ -106,7 +106,7 @@ section{position:relative;padding:8rem 0}
 .head-split p{color:var(--muted)}
 
 /* ---------- 4. GALLERY: clip-path wipe reveal + hover zoom ---------- */
-.gallery{display:grid;grid-template-columns:1.3fr .7fr .7fr;grid-template-rows:260px 260px;gap:1.2rem}
+.gallery{display:grid;grid-template-columns:1.1fr .8fr .8fr;grid-template-rows:280px 280px;gap:1.2rem}
 .shot{position:relative;overflow:hidden;border-radius:18px;clip-path:inset(100% 0 0 0 round 18px);transition:clip-path 1.4s var(--ease)}
 .shot.in{clip-path:inset(0 0 0 0 round 18px)}
 .shot:nth-child(1){grid-row:span 2}
@@ -220,16 +220,48 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
 .copy{color:var(--muted);font-size:.85rem;margin-top:2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 /* ---------- Floating book button ---------- */
-.fab{position:fixed;right:1.4rem;bottom:1.4rem;z-index:40;width:64px;height:64px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(0);transition:transform .5s var(--ease)}
+.fab{position:fixed;right:1.4rem;bottom:1.4rem;z-index:40;width:64px;height:64px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:scale(0);transition:transform .5s var(--ease)}
 .fab.show{transform:scale(1)}
-.fab img{width:50px;border-radius:50%}
+.fab:hover{filter:brightness(1.08)}
+.hero-note{margin-top:1.4rem;color:var(--yellow);font-weight:600}
+/* Pick-up & drop */
+.pickup{overflow:hidden;background:linear-gradient(160deg,#0b1a2a,var(--night) 70%)}
+.pk-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.pk-lead{color:var(--text);font-size:1.1rem;margin:1.4rem 0 2rem;max-width:480px}
+.pk-steps{list-style:none;counter-reset:pk;display:grid;gap:1rem}
+.pk-steps li{counter-increment:pk;display:grid;grid-template-columns:52px 1fr;gap:0 1rem;align-items:center;background:var(--night-2);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.3rem}
+.pk-steps li::before{content:counter(pk);grid-row:span 2;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#111;font-family:var(--display);font-size:1.5rem}
+.pk-steps b{color:#fff;font-size:1.05rem}
+.pk-steps span{color:var(--muted);font-size:.95rem}
+.road{position:relative;margin-top:4rem;height:4px;background:repeating-linear-gradient(90deg,var(--yellow) 0 40px,transparent 40px 70px);opacity:.6}
+.road-car{position:absolute;top:-26px;left:0;animation:drive 9s linear infinite}
+.road-car img{width:54px;border-radius:50%;animation:spin 3s linear infinite}
+@keyframes drive{from{transform:translateX(-80px)}to{transform:translateX(100vw)}}
+/* Booking mode */
+.mode{border:0;margin-top:1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.mode legend{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.opt{margin:0;display:flex;gap:.7rem;align-items:flex-start;padding:.9rem 1rem;border:1px solid var(--line);border-radius:14px;background:#070b11;cursor:pointer;text-transform:none;letter-spacing:0;font-size:.95rem;color:#fff;transition:border-color .3s,background .3s}
+.opt input{width:auto;margin-top:.25rem;accent-color:var(--yellow)}
+.opt small{display:block;color:var(--muted);font-weight:400}
+.opt:has(input:checked){border-color:var(--yellow);background:rgba(255,194,26,.08)}
+.mode-hint{margin-top:.8rem;color:var(--sky-2);font-size:.92rem}
+.ok a{color:var(--yellow)}
+/* Location */
+.loc{padding-top:6rem}
+.loc-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:center}
+.loc address{font-style:normal;font-size:1.1rem;color:#fff;margin:1.4rem 0 .4rem;max-width:440px}
+.plus{color:var(--muted);font-size:.9rem}
+.loc-btns{display:flex;gap:1rem;flex-wrap:wrap;margin:1.8rem 0}
+.loc .info{grid-template-columns:1fr 1fr;margin-top:0}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:420px;height:100%}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;filter:invert(.9) hue-rotate(180deg) contrast(.9)}
 
 /* ---------- Responsive ---------- */
 @media (max-width:960px){
   .nav ul{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:rgba(5,8,13,.97);border-bottom:1px solid var(--line)}
   .nav ul.open{display:flex}.nav ul a{display:block;padding:1rem 4%}
   .burger{display:block}.nav .btn{display:none}
-  .head-split,.story .grid2,.book-card,.versus{grid-template-columns:1fr}
+  .head-split,.story .grid2,.book-card,.versus,.pk-grid,.loc-grid{grid-template-columns:1fr}
   .vs-badge{margin:auto}
   .services{grid-template-columns:1fr 1fr}
   .plans{grid-template-columns:1fr}
@@ -239,7 +271,8 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
   .info{grid-template-columns:1fr}
 }
 @media (max-width:560px){
-  .services,.row{grid-template-columns:1fr}
+  .services,.row,.mode,.loc .info{grid-template-columns:1fr}
+  .map,.map iframe{min-height:320px}
   .vswitch{width:100%;flex-wrap:nowrap;gap:.2rem;padding:.3rem}
   .vswitch button{flex:1;padding:.6rem .4rem;font-size:.82rem;line-height:1.15}
   section{padding:6rem 0}
@@ -267,8 +300,9 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
       <li><a href="#gallery">Our Work</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#pickup">Pick-up &amp; Drop</a></li>
       <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#book">Contact</a></li>
+      <li><a href="#location">Location</a></li>
     </ul>
     <a href="#book" class="btn btn-y magnetic">Book Today <span class="arr">→</span></a>
   </div>
@@ -285,14 +319,15 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
     <p class="sub fade-up d2">Every car gets a thick snow-foam bath, a careful hand wash and a finish that makes heads turn. Come in dusty, drive out delighted.</p>
     <div class="cta fade-up d3">
       <a href="#book" class="btn btn-y magnetic">Book a Wash <span class="arr">→</span></a>
-      <a href="#gallery" class="btn btn-o">See Our Work</a>
+      <a href="tel:+919110655702" class="btn btn-o">Call 91106 55702</a>
     </div>
+    <p class="fade-up d3 hero-note">Pick-up &amp; drop available across Mangaluru city</p>
   </div>
   <div class="scroll-cue">SCROLL<i></i></div>
 </section>
 
 <div class="ticker"><div class="ticker-track" id="ticker">
-  <span>Snow Foam Wash</span><span>Interior Detailing</span><span>Ceramic Coating</span><span>Paint Polishing</span><span>Engine Bay Clean</span><span>Alloy Wheel Care</span>
+  <span>Pick-up &amp; Drop in Mangaluru</span><span>Snow Foam Wash</span><span>Interior Detailing</span><span>Ceramic Coating</span><span>Paint Polishing</span><span>Engine Bay Clean</span><span>Alloy Wheel Care</span>
 </div></div>
 
 <!-- GALLERY -->
@@ -300,13 +335,14 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
   <div class="wrap">
     <div class="head-split reveal">
       <div><p class="kicker">Inside the bay</p><h2>Have a look at<br>our car washes</h2></div>
-      <p>Real cars, real foam, real results. Here's a glimpse of what happens inside the Detail Delight bay every day.</p>
+      <p>Real cars, real foam, real results from our bay in Padil, Mangaluru.</p>
     </div>
     <div class="gallery">
-      <figure class="shot"><img src="assets/hero.webp" alt="Foam-covered sedan" style="object-position:55% 70%"><figcaption>Snow foam pre-wash</figcaption></figure>
-      <figure class="shot"><img src="assets/hero.webp" alt="Alloy wheel close-up" style="object-position:42% 85%;transform-origin:42% 85%"><figcaption>Wheel detail</figcaption></figure>
-      <figure class="shot"><img src="assets/hero.webp" alt="Open hood" style="object-position:72% 45%"><figcaption>Engine bay</figcaption></figure>
-      <figure class="shot wide"><img src="assets/hero.webp" alt="Wash bay roof lights" style="object-position:50% 12%"><figcaption>Our covered wash bay</figcaption></figure>
+      <figure class="shot"><img src="assets/team.webp" alt="Two Detail Delight staff washing a cream Mahindra jeep and a red Thar in the wash bay" style="object-position:40% 60%"><figcaption>Our team at work</figcaption></figure>
+      <figure class="shot"><img src="assets/benz.webp" alt="Red Mercedes covered in snow foam"><figcaption>Snow foam bath</figcaption></figure>
+      <figure class="shot"><img src="assets/bmw.webp" alt="BMW covered in foam outside the shop"><figcaption>Foam pre-wash</figcaption></figure>
+      <figure class="shot"><img src="assets/suv.webp" alt="White SUV being foamed inside the bay" style="object-position:35% 50%"><figcaption>SUVs welcome</figcaption></figure>
+      <figure class="shot"><img src="assets/hero.webp" alt="Black sedan in foam with the bonnet open" style="object-position:55% 70%"><figcaption>Covered wash bay</figcaption></figure>
     </div>
   </div>
 </section>
@@ -404,6 +440,25 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
   <svg class="wave bottom" viewBox="0 0 2400 90" preserveAspectRatio="none"><path fill="#05080d" d="M0 0h2400v40c-100 0-200 40-300 40S1900 40 1800 40s-200 40-300 40-200-40-300-40-200 40-300 40S700 40 600 40 400 80 300 80 100 40 0 40z"/></svg>
 </section>
 
+<!-- PICK-UP & DROP -->
+<section class="pickup" id="pickup">
+  <div class="wrap pk-grid">
+    <div class="reveal">
+      <p class="kicker">No time to drive in?</p>
+      <h2>We pick up.<br><span style="color:var(--yellow)">We drop back.</span></h2>
+      <p class="pk-lead">Pick-up &amp; drop service across Mangaluru city. Book on WhatsApp, share your location, and we'll collect your car, wash it and bring it back shining.</p>
+      <a href="#book" class="btn btn-y magnetic" data-mode="pickup">Book a pick-up <span class="arr">→</span></a>
+    </div>
+    <ol class="pk-steps">
+      <li class="reveal"><b>Book on WhatsApp</b><span>Pick your package and choose "Pick-up &amp; drop" in the form.</span></li>
+      <li class="reveal"><b>Share your location</b><span>Send your current location in the WhatsApp chat.</span></li>
+      <li class="reveal"><b>We collect your car</b><span>Our team picks it up and brings it to the bay.</span></li>
+      <li class="reveal"><b>Back at your door</b><span>Washed, polished and returned to you.</span></li>
+    </ol>
+  </div>
+  <div class="road" aria-hidden="true"><div class="road-car"><img src="assets/logo-badge.png" alt=""></div></div>
+</section>
+
 <!-- WHY US -->
 <section>
   <div class="wrap">
@@ -423,10 +478,10 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
 </section>
 
 <!-- BOOK -->
-<section id="book" style="padding-top:2rem">
+<section id="book" style="padding-top:2rem;padding-bottom:2rem">
   <div class="wrap">
     <div class="book-card reveal">
-      <div class="book-img"><img src="assets/hero.webp" alt=""></div>
+      <div class="book-img"><img src="assets/team.webp" alt="" style="object-position:40% 55%"></div>
       <form onsubmit="return book(event)">
         <p class="kicker">Book your slot</p>
         <h2>Let's get it shining</h2>
@@ -438,26 +493,55 @@ footer{border-top:1px solid var(--line);padding:4rem 0 2rem;margin-top:4rem}
           <div><label for="pkg">Package</label><select id="pkg"><option>Exterior Wash</option><option selected>Interior + Exterior + Polish</option><option>Underbody + Full Wash + Polish</option><option>Not sure yet</option></select></div>
           <div><label for="v">Vehicle</label><select id="v"><option>Hatchback</option><option>Crossover / Sedan</option><option>SUV</option></select></div>
         </div>
-        <label for="d">Preferred date</label><input id="d" type="date" required>
+        <div class="row">
+          <div><label for="d">Preferred date</label><input id="d" type="date" required></div>
+          <div><label for="t">Preferred time</label><select id="t"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+        </div>
+        <fieldset class="mode">
+          <legend>How should we get your car?</legend>
+          <label class="opt"><input type="radio" name="mode" id="m-branch" value="branch" checked><span><b>I'll come to the branch</b><small>Padil, Mangaluru</small></span></label>
+          <label class="opt"><input type="radio" name="mode" id="m-pickup" value="pickup"><span><b>Pick-up &amp; drop</b><small>Within Mangaluru city</small></span></label>
+        </fieldset>
+        <p class="mode-hint" id="hint">We'll send you the branch location on WhatsApp.</p>
         <button class="btn btn-y magnetic" type="submit">Send on WhatsApp <span class="arr">→</span></button>
-        <p class="ok" id="ok">Opening WhatsApp with your booking…</p>
+        <p class="ok" id="ok" role="status"></p>
       </form>
     </div>
-    <div class="info">
-      <div class="reveal"><small>LOCATION</small>Add your address here</div>
-      <div class="reveal"><small>CALL / WHATSAPP</small><a href="tel:+919110655702">+91 91106 55702</a></div>
-      <div class="reveal"><small>HOURS</small>Mon–Sun · 8:00 AM – 7:00 PM</div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="loc">
+  <div class="wrap loc-grid">
+    <div class="reveal">
+      <p class="kicker">Branch locator</p>
+      <h2>Find us in Padil</h2>
+      <address>Detail Delight Car Wash<br>Road near Billava Seva Samaja Hall, Naguri, Padil, Shiradi, Mangaluru, Karnataka 575002</address>
+      <p class="plus">Plus code: VV9G+H2 Mangaluru</p>
+      <div class="loc-btns">
+        <a class="btn btn-y" href="https://www.google.com/maps/dir/?api=1&amp;destination=VV9G%2BH2%20Mangaluru%2C%20Karnataka" target="_blank" rel="noopener">Get directions <span class="arr">→</span></a>
+        <a class="btn btn-o" href="tel:+919110655702">Call 91106 55702</a>
+      </div>
+      <div class="info">
+        <div><small>CALL / WHATSAPP</small><a href="tel:+919110655702">+91 91106 55702</a></div>
+        <div><small>HOURS</small>Mon–Sun · 8:00 AM – 7:00 PM</div>
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Map showing Detail Delight Car Wash in Padil, Mangaluru" src="https://www.google.com/maps?q=VV9G%2BH2%20Mangaluru%2C%20Karnataka&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
   <footer>
     <div class="wrap">
       <div class="foot"><div class="big">Stay<br>Shiny.</div><img src="assets/logo-full.png" alt="" style="width:220px"></div>
-      <div class="copy"><span>© <span id="yr"></span> Detail Delight Car Wash</span><a href="#top">Back to top ↑</a></div>
+      <div class="copy"><span>© <span id="yr"></span> Detail Delight Car Wash · Padil, Mangaluru · <a href="tel:+919110655702">+91 91106 55702</a></span><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
 </section>
 
-<a href="#book" class="fab" id="fab" aria-label="Book a wash"><img src="assets/logo-badge.png" alt=""></a>
+<a href="https://wa.me/919110655702?text=Hi%20Detail%20Delight%2C%20I%27d%20like%20to%20book%20a%20car%20wash." class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" width="34" height="34" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg>
+</a>
 
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -587,14 +671,44 @@ document.querySelectorAll('[data-pkg]').forEach(b => b.addEventListener('click',
 document.getElementById('d').min = new Date().toISOString().split('T')[0];
 document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
 document.getElementById('yr').textContent = new Date().getFullYear();
+const BRANCH = 'Detail Delight Car Wash, road near Billava Seva Samaja Hall, Naguri, Padil, Shiradi, Mangaluru, Karnataka 575002';
+const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('VV9G+H2 Mangaluru, Karnataka');
+const hint = document.getElementById('hint');
+const setHint = () => {
+  hint.textContent = document.getElementById('m-pickup').checked
+    ? "After WhatsApp opens, send the message, then share your current location in the chat (tap 📎 → Location)."
+    : "We'll include the branch address and map link in your WhatsApp message.";
+};
+document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', setHint));
+document.querySelectorAll('[data-mode=pickup]').forEach(b => b.addEventListener('click', () => { document.getElementById('m-pickup').checked = true; setHint(); }));
+setHint();
 function book(e){
   e.preventDefault();
-  const v = id => document.getElementById(id).value;
-  const msg = `Hi Detail Delight! I'd like to book a ${v('pkg')} for my ${v('v')} on ${v('d')}.\nName: ${v('n')}\nPhone: ${v('p')}`;
-  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, ok = document.getElementById('ok');
-  ok.innerHTML = 'Your booking message is ready: <a style="text-decoration:underline" target="_blank" rel="noopener">open WhatsApp</a>';
-  ok.querySelector('a').href = url; ok.style.display = 'block';
-  try { window.open(url, '_blank'); } catch (_) {}
+  const v = id => document.getElementById(id).value.trim();
+  const pickup = document.getElementById('m-pickup').checked;
+  const prices = {'Exterior Wash':[250,350,450],'Interior + Exterior + Polish':[350,450,550],'Underbody + Full Wash + Polish':[450,550,650]};
+  const vi = ['Hatchback','Crossover / Sedan','SUV'].indexOf(v('v'));
+  const price = prices[v('pkg')] ? ` (₹${prices[v('pkg')][vi]})` : '';
+  const [y, m, d] = v('d').split('-'), date = d ? `${d}/${m}/${y}` : v('d');
+  const lines = [
+    'Hi Detail Delight! I would like to book a car wash.',
+    '',
+    `Name: ${v('n')}`,
+    `Phone: ${v('p')}`,
+    `Package: ${v('pkg')}${price}`,
+    `Vehicle: ${v('v')}`,
+    `Date: ${date}, ${v('t')}`,
+    `Service: ${pickup ? 'Pick-up & drop' : 'I will come to the branch'}`,
+    ''
+  ];
+  if (pickup) lines.push('I will share my current location in this chat for pick-up 📍');
+  else lines.push(`Branch: ${BRANCH}`, `Map: ${MAPS}`);
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, ok = document.getElementById('ok');
+  ok.textContent = pickup ? 'WhatsApp is opening. Send the message, then share your current location. ' : 'WhatsApp is opening with your booking. ';
+  const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Not opening? Tap here.';
+  ok.append(a); ok.style.display = 'block';
+  let w = null; try { w = window.open(url, '_blank'); } catch (_) {}
+  if (!w) location.href = url;
   return false;
 }
 </script>
